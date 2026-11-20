@@ -18,3 +18,7 @@ FILES:${PN}-uapi = "/usr/include"
 # dmatest autoload configuration
 KERNEL_MODULE_AUTOLOAD:append = " dmatest"
 KERNEL_MODULE_PROBECONF:append = " dmatest"
+
+# PREEMPT_RT 5.10.235-rt129: files beside this append, under linux-renesas/.
+FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
+SRC_URI:append = " file://patch-5.10.235-rt129.patch file://preempt-rt.cfg"
